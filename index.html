@@ -52,6 +52,29 @@ function convert(t,p){return normalize(t,p).map(r=>({market:p==='wb'?'WB':'Ozon'
     #stocks .stock-market-heading .hint{margin:0}
     #stocks .stock-fold summary{cursor:pointer;font-weight:800;font-size:16px}
     #stocks .stock-fold[open] summary{margin-bottom:14px}
+    #stocks .stock-chart-fold:not([open]) > :not(summary){display:none}
+    #stocks .stock-detail-scroll{border:1px solid var(--line);border-radius:12px;overflow:auto}
+    #stocks .stock-detail-table{min-width:420px;font-variant-numeric:tabular-nums}
+    #stocks .stock-detail-table th,#stocks .stock-detail-table td{padding:10px 12px}
+    #stocks .stock-detail-table thead th{background:#f4f6fa;white-space:normal}
+    #stocks .stock-detail-table tbody th{color:inherit;text-align:left;background:transparent;font-size:inherit}
+    #stocks .stock-detail-table tbody td{text-align:right}
+    #stocks .stock-detail-table .stock-detail-total{background:#eef2f8;font-weight:800}
+    #stocks .stock-detail-table .stock-detail-subtotal{background:#f0f4fa;font-weight:750;border-top:1px solid var(--line)}
+    #stocks .stock-detail-table .stock-detail-alt{background:#f6f8fb}
+    #stocks .stock-detail-table tbody[hidden]{display:none}
+    #stocks .stock-size-row th{padding-left:32px;color:#53627c;font-weight:500}
+    #stocks .stock-size-trigger{border:0;background:transparent;color:inherit;padding:2px 0;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+    #stocks .stock-size-trigger:before{content:"▸";display:inline-block;width:14px}
+    #stocks .stock-size-trigger[aria-expanded=true]:before{content:"▾"}
+    @media(max-width:600px){
+      #stocks .stock-detail-table{min-width:0;width:100%;table-layout:fixed}
+      #stocks .stock-detail-table th,#stocks .stock-detail-table td{padding:8px 5px}
+      #stocks .stock-detail-table th:first-child{width:32%;overflow-wrap:anywhere}
+      #stocks .stock-detail-table th:nth-child(3){width:25%}
+      #stocks .stock-detail-table .stock-size-row th{padding-left:12px}
+      #stocks .stock-detail-table .stock-size-trigger{display:flex;align-items:baseline;gap:3px;overflow-wrap:anywhere} #stocks .stock-detail-table .stock-size-trigger:before{flex:0 0 8px;width:8px}
+    }
     :root{--navy:#0b1739;--navy2:#14234b;--ink:#182038;--muted:#69728b;--line:#e3e8f2;--bg:#f5f7fb;--card:#fff;--cyan:#20c9b5;--blue:#4263eb;--purple:#8b5cf6;--orange:#f59f00;--red:#e65353;--green:#0ca678;--shadow:0 8px 26px rgba(25,41,86,.07)}
     *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}.app{min-height:100vh;display:grid;grid-template-columns:280px 1fr}.side{background:linear-gradient(180deg,var(--navy),#101e45);color:#fff;padding:26px 22px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:12px;align-items:center;margin-bottom:30px}.brandmark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#39a8ff);display:grid;place-items:center;font-weight:900;color:var(--navy)}.brand h1{font-size:18px;margin:0}.brand p{font-size:13px;color:#aab6d8;margin:3px 0 0}.filter-title{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:#91a0c8;margin:24px 0 10px}.field{margin-bottom:15px}.field label{display:block;font-size:13px;color:#c3cbe2;margin-bottom:7px}.field select,.field input{width:100%;border:1px solid #34436c;background:#182952;color:#fff;border-radius:10px;padding:11px 12px;font-size:14px;outline:none}.field select:focus,.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(32,201,181,.14)}.side-note{margin-top:24px;padding:14px;border:1px solid #2d3c65;border-radius:12px;color:#aeb9d7;font-size:12px;line-height:1.5}.dot{display:inline-block;width:8px;height:8px;background:var(--cyan);border-radius:50%;margin-right:7px}.main{padding:28px 32px 48px;min-width:0}.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:22px}.topbar h2{font-size:27px;margin:0 0 6px;letter-spacing:-.025em}.topbar p{margin:0;color:var(--muted);font-size:14px}.badge{background:#e6faf6;color:#087b6c;border:1px solid #b9eee5;border-radius:999px;padding:8px 12px;font-size:13px;white-space:nowrap}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px}.tab{border:0;background:transparent;color:var(--muted);font-size:15px;padding:11px 15px;border-bottom:3px solid transparent;cursor:pointer}.tab.active{color:var(--ink);font-weight:700;border-color:var(--cyan)}.kpis{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:14px;margin-bottom:22px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.kpi .label{font-size:13px;color:var(--muted);margin-bottom:9px}.kpi .value{font-size:24px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}.kpi .sub{font-size:12px;color:var(--muted);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi.profit .value.negative{color:var(--red)}.kpi.profit .value.positive{color:var(--green)}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(310px,1fr);gap:18px;margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.card h3{font-size:17px;margin:0}.card .hint{font-size:12px;color:var(--muted);margin-top:4px}.seg{display:flex;background:#eef1f7;border-radius:9px;padding:3px}.seg button{border:0;background:transparent;border-radius:7px;padding:6px 9px;font-size:12px;color:var(--muted);cursor:pointer}.seg button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #ccd3e0}.chart{height:250px;width:100%;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.axis{stroke:#e8ecf4;stroke-width:1}.line-wb{fill:none;stroke:var(--purple);stroke-width:3}.line-oz{fill:none;stroke:var(--cyan);stroke-width:3}.area-wb{fill:url(#wbGrad)}.area-oz{fill:url(#ozGrad)}.chart-label{font-size:11px;fill:#7a849e}.legend{display:flex;gap:18px;margin-top:8px;font-size:12px;color:var(--muted)}.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}.donut-wrap{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}.donut{width:145px;height:145px;border-radius:50%;position:relative}.donut:after{content:"";position:absolute;inset:28px;background:#fff;border-radius:50%}.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:1;font-weight:800;font-size:18px}.donut-center span{display:block;font-size:11px;color:var(--muted);font-weight:500}.expense-list{display:grid;gap:8px}.expense-row{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:8px;font-size:12px}.expense-row i{height:8px;border-radius:3px}.expense-row b{font-size:12px}.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.insight{border-radius:14px;padding:16px;background:#fff;border:1px solid var(--line)}.insight .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}.insight strong{display:block;font-size:15px;line-height:1.35}.insight p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.market-card{border:1px solid var(--line);border-radius:14px;padding:17px}.market-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.market-logo{font-weight:900;border-radius:8px;padding:6px 9px;background:#f1ecff;color:#6841d9}.market-logo.oz{background:#e6faf6;color:#087b6c}.metric-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e4e8f0;font-size:13px}.metric-row:last-child{border:0}.metric-row span{color:var(--muted)}.metric-row b.neg{color:var(--red)}.metric-row b.pos{color:var(--green)}.view{display:none}.view.active{display:block}.stack{display:flex;height:36px;border-radius:9px;overflow:hidden;margin:18px 0 14px}.stack span{min-width:2px}.stack-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.table{width:100%;border-collapse:collapse;min-width:760px}.table th{background:#f7f9fc;color:#667087;text-align:right;padding:11px 12px;font-size:12px;position:sticky;top:0}.table th:first-child,.table td:first-child{text-align:left}.table th[data-sort]{cursor:pointer}.table td{text-align:right;padding:11px 12px;border-top:1px solid #edf0f5;font-size:13px;white-space:nowrap}.table tbody tr:hover{background:#f8fbff}.pill{display:inline-flex;padding:4px 7px;border-radius:999px;font-weight:700;font-size:11px}.pill.good{background:#e9f9f2;color:#087f5b}.pill.bad{background:#fff0f0;color:#c92a2a}.pill.mid{background:#fff7e6;color:#b36b00}.loss-list{display:grid;gap:10px}.loss{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;gap:12px;align-items:center}.loss-name{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.loss-bar{height:9px;background:#f1f3f7;border-radius:99px;overflow:hidden}.loss-bar i{height:100%;display:block;background:linear-gradient(90deg,#ff8787,var(--red));border-radius:99px}.loss b{font-size:13px;color:var(--red)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.toolbar p{font-size:13px;color:var(--muted);margin:0}.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font-weight:600;color:var(--ink);cursor:pointer}.btn:hover{border-color:#aeb8ce}.empty{padding:40px;text-align:center;color:var(--muted)}
     @media(max-width:1100px){.app{grid-template-columns:235px 1fr}.main{padding:24px 20px}.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.insights{grid-template-columns:1fr 1fr}}
@@ -2586,6 +2609,32 @@ const comparisonStorageKey='mp-owner-finance-dashboard:comparison:'+location.pat
  function table(body,isWB,extra=''){
   return '<div class="table-wrap"><table class="table '+extra+'">'+gridHeader(isWB)+'<tbody>'+body+'</tbody></table></div>';
  }
+ function stockDetailTable(market,articles,total,categoryTotal){
+  const row=(label,item,rowClass='')=>'<tr'+(rowClass?' class="'+rowClass+'"':'')+'><th scope="row">'+label+'</th>'+
+   [item.total,item.sales,item.days].map(value=>'<td>'+count(value)+'</td>').join('')+'</tr>';
+  const articleRow=({name,subset,sizes},index)=>{
+   const hasSizes=sizes.some(size=>size.position.size);
+   const id='stock-sizes-'+market+'-'+index;
+   const shade=index%2?' class="stock-detail-alt"':'';
+   const label=hasSizes?'<button type="button" class="stock-size-trigger" aria-expanded="false" aria-controls="'+id+'">'+escapeText(name)+'</button>':escapeText(name);
+   const detail=hasSizes?'<tbody id="'+id+'"'+shade+' hidden>'+sizes.map(size=>row(escapeText(size.label),size.item,'stock-size-row')).join('')+'</tbody>':'';
+   return '<tbody'+shade+'>'+row(label,subset)+'</tbody>'+detail;
+  };
+  const articleCategory=article=>ownerHeaderKey(window.ownerCategoryOf(article.name));
+  const groups=[['блузки','Итого Блузки'],['расчески','Итого Расчёски']];
+  const grouped=new Set(groups.map(([key])=>key));
+  let index=0;
+  const entries=groups.map(([key,label])=>{
+   const members=articles.filter(article=>articleCategory(article)===key);
+   if(!members.length)return '';
+   return '<tbody>'+row(label,categoryTotal(key),'stock-detail-subtotal')+'</tbody>'+
+    members.map(article=>articleRow(article,index++)).join('');
+  }).join('')+articles.filter(article=>!grouped.has(articleCategory(article))).map(article=>articleRow(article,index++)).join('');
+  return '<div class="table-wrap stock-detail-scroll"><table class="table stock-detail-table">'+
+   '<thead><tr><th scope="col">Артикул</th><th scope="col">Остатки</th><th scope="col">Продажи за 4 недели</th><th scope="col">Запас в днях</th></tr></thead>'+
+   '<tbody>'+row('Итого',total,'stock-detail-total')+'</tbody>'+entries+'</table></div>';
+ }
+
  function stockPeriods(){
   const dates=[...new Set([...stockSnapshots.values()].flatMap(weeks=>[...weeks.keys()]))].sort((a,b)=>a-b);
   return dates.map(date=>({
@@ -2611,6 +2660,8 @@ const comparisonStorageKey='mp-owner-finance-dashboard:comparison:'+location.pat
   const category=$('#category').value,article=$('#search').value,market=$('#market').value;
   const scope=category+'|'+article;
   if(selectionScope!==scope){graphSelections.clear();selectionScope=scope;}
+  const openCharts=new Set([...view.querySelectorAll('.stock-chart-fold[open]')]
+   .map(panel=>panel.closest('[data-stock-market]').dataset.stockMarket));
   view.querySelectorAll('.stock-plot').forEach(host=>chartObserver.unobserve(host));
   view.replaceChildren();
   const periods=stockPeriods(),period=$('#period').value;
@@ -2634,10 +2685,10 @@ const comparisonStorageKey='mp-owner-finance-dashboard:comparison:'+location.pat
    const section=document.createElement('section');
    section.dataset.stockMarket=name;
    view.appendChild(section);
-   renderMarket(section,name,category,article,visiblePeriods);
+   renderMarket(section,name,category,article,visiblePeriods,openCharts.has(name));
   }
  }
- function renderMarket(section,market,category,article,periods){
+ function renderMarket(section,market,category,article,periods,chartOpen){
   const isWB=market==='WB';
   const brand='<h2><span class="market-logo'+(isWB?'':' oz')+'">'+market+'</span></h2>';
   const marketHeading=caption=>'<header class="stock-market-heading">'+brand+caption+'</header>';
@@ -2725,24 +2776,30 @@ const comparisonStorageKey='mp-owner-finance-dashboard:comparison:'+location.pat
     : !attention.length?'Позиций с отклонениями по остаткам и продажам не найдено.':'';
 
   const cards=[...(isWB?[['Остатки на складе ВБ',result.mp],['Склад продавца',result.seller]]:[]),[isWB?'Общий остаток':'Остатки на складе Озон',result.total]].map(([label,value])=>'<div class="card"><span>'+label+'</span><strong>'+count(value)+(value==null?'':' шт.')+'</strong></div>').join('');
-  const details=current.map(({name,subset,sizes})=>{
-   const heading=escapeText(name)+' · '+count(subset.total)+' шт. · '+count(subset.days)+' дн.';
-   return '<details class="stock-item"><summary>'+heading+'</summary>'+table(tableRow(name,subset,isWB)+(sizes.some(r=>r.position.size)?sizes.map(r=>tableRow(r.label,r.item,isWB)).join(''):''),isWB)+'</details>';
-  }).join('');
+  const categoryTotal=key=>summarize(latest,row=>matches(row)&&ownerHeaderKey(window.ownerCategoryOf(row.article))===key);
+  const details=stockDetailTable(market,current,result,categoryTotal);
   section.innerHTML=marketHeading('<p class="hint">Остатки на конец '+latest.week+'-й недели '+latest.year+' года</p>')+warning+'<div class="stock-grid">'+cards+'</div>'+
    '<details class="card stock-fold"><summary>Что проверить'+(attention.length?' · '+attention.length:'')+'</summary>'+
    (checkNote?'<p class="hint">'+checkNote+'</p>':'')+
    (attention.length?table(attention.map(r=>tableRow(r.label,r.item,isWB,r.reason)).join(''),isWB,'stock-attention'):'')+'</details>'+
-   '<article class="card"><h3>Запас в днях продаж по неделям'+(isWB?' (WB+ склад продавца)':'')+'</h3><p class="hint">Остаток на конец недели × 28 ÷ количество продаж без самовыкупов за четыре календарные недели по эту неделю включительно</p>'+controls+
-   '<div class="stock-plot"></div><div class="stock-options" aria-label="Легенда">'+activeLines.map(s=>'<span><i class="article-swatch" style="background:'+stockSwatch(s.article)+'"></i> '+escapeText(s.label)+'</span>').join('')+'</div></article>'+
+   '<details class="card stock-fold stock-chart-fold"'+(chartOpen?' open':'')+'><summary>Запас в днях продаж по неделям'+(isWB?' (WB+ склад продавца)':'')+'</summary><p class="hint">Остаток на конец недели × 28 ÷ количество продаж без самовыкупов за четыре календарные недели по эту неделю включительно</p>'+controls+
+   '<div class="stock-plot"></div><div class="stock-options" aria-label="Легенда">'+activeLines.map(s=>'<span><i class="article-swatch" style="background:'+stockSwatch(s.article)+'"></i> '+escapeText(s.label)+'</span>').join('')+'</div></details>'+
    '<details class="card stock-fold"><summary>По артикулам и размерам</summary>'+details+'</details>';
   const host=section.querySelector('.stock-plot');
   host.stockGraph=[graphHistory,activeLines];
   chartObserver.observe(host);
-  renderChart(host,graphHistory,activeLines);
+  if(chartOpen)renderChart(host,graphHistory,activeLines);
  }
 
 
+ view.addEventListener('click',event=>{
+  const button=event.target.closest('.stock-size-trigger');
+  if(!button)return;
+  const rows=document.getElementById(button.getAttribute('aria-controls'));
+  if(!rows)return;
+  rows.hidden=!rows.hidden;
+  button.setAttribute('aria-expanded',String(!rows.hidden));
+ });
  view.addEventListener('change',event=>{
   const control=event.target.closest('[data-stock-choice]');
   if(!control)return;
